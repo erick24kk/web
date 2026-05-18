@@ -1,0 +1,419 @@
+/* ============================================================
+   Formulario de Registro — styles.css
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg:            #f5f4f0;
+  --color-surface:       #ffffff;
+  --color-border:        rgba(0, 0, 0, 0.12);
+  --color-border-hover:  rgba(0, 0, 0, 0.25);
+  --color-text-primary:  #1a1a18;
+  --color-text-secondary:#5f5e5a;
+  --color-text-muted:    #9a9994;
+
+  --color-info:          #185fa5;
+  --color-info-bg:       #e6f1fb;
+  --color-info-border:   #85b7eb;
+
+  --color-success:       #0f6e56;
+  --color-success-bg:    #e1f5ee;
+  --color-success-border:#5dcaa5;
+
+  --color-danger:        #a32d2d;
+  --color-danger-bg:     #fcebeb;
+  --color-danger-border: #f09595;
+
+  --color-warning:       #854f0b;
+
+  --radius-sm:  6px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:            #1a1a18;
+    --color-surface:       #242422;
+    --color-border:        rgba(255, 255, 255, 0.10);
+    --color-border-hover:  rgba(255, 255, 255, 0.22);
+    --color-text-primary:  #f0ede6;
+    --color-text-secondary:#b4b2a9;
+    --color-text-muted:    #6e6d69;
+
+    --color-info:          #b5d4f4;
+    --color-info-bg:       #0c447c;
+    --color-info-border:   #378add;
+
+    --color-success:       #9fe1cb;
+    --color-success-bg:    #085041;
+    --color-success-border:#1d9e75;
+
+    --color-danger:        #f7c1c1;
+    --color-danger-bg:     #791f1f;
+    --color-danger-border: #e24b4a;
+  }
+}
+
+/* ---- Base ---- */
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  line-height: 1.6;
+}
+
+/* ---- Layout ---- */
+.wrap {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2rem 2rem 1.75rem;
+}
+
+/* ---- Toast ---- */
+.toast {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-success-bg);
+  border: 0.5px solid var(--color-success-border);
+  color: var(--color-success);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 1rem;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.toast.show {
+  display: flex;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Header ---- */
+.header {
+  margin-bottom: 1.75rem;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.header p {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.req {
+  color: var(--color-danger);
+  font-size: 12px;
+}
+
+/* ---- Two-column row ---- */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .row { grid-template-columns: 1fr; }
+}
+
+/* ---- Field ---- */
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+  cursor: default;
+}
+
+/* ---- Inputs ---- */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  transition: border-color 0.15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--color-border-hover);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-info-border);
+  box-shadow: 0 0 0 3px rgba(55, 138, 221, 0.12);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Select arrow */
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9994' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+/* ---- Validation states ---- */
+.field input.error,
+.field select.error,
+.field textarea.error {
+  border-color: var(--color-danger-border);
+  background-color: var(--color-danger-bg);
+}
+
+.field input.ok,
+.field select.ok,
+.field textarea.ok {
+  border-color: var(--color-success-border);
+}
+
+/* ---- Hint messages ---- */
+.hint {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  margin-top: 5px;
+  color: var(--color-danger);
+}
+
+.hint.show {
+  display: flex;
+}
+
+.hint.success {
+  color: var(--color-success);
+}
+
+.hint.info {
+  color: var(--color-text-muted);
+}
+
+/* ---- Password toggle ---- */
+.pw-wrap {
+  position: relative;
+}
+
+.pw-wrap input {
+  padding-right: 38px;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.pw-toggle:hover {
+  color: var(--color-text-primary);
+}
+
+/* ---- Password strength ---- */
+.strength-bar {
+  display: none;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.strength-bar.visible {
+  display: flex;
+}
+
+.seg {
+  height: 4px;
+  flex: 1;
+  border-radius: 2px;
+  background: var(--color-border);
+  transition: background 0.2s;
+}
+
+.seg.s1 { background: #e24b4a; }
+.seg.s2 { background: #ef9f27; }
+.seg.s3 { background: #639922; }
+.seg.s4 { background: #1d9e75; }
+
+.strength-lbl {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 3px;
+  min-height: 16px;
+}
+
+/* ---- Checkboxes ---- */
+.check-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--color-text-primary);
+}
+
+.check-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-success);
+  flex-shrink: 0;
+}
+
+/* ---- Terms ---- */
+.terms-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-top: 0.5rem;
+}
+
+.terms-wrap input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-success);
+  flex-shrink: 0;
+}
+
+.terms-wrap a {
+  color: var(--color-info);
+  text-decoration: none;
+}
+
+.terms-wrap a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Divider ---- */
+.divider {
+  height: 0.5px;
+  background: var(--color-border);
+  margin: 1.5rem 0;
+}
+
+/* ---- Actions ---- */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancel {
+  background: none;
+  border: 0.5px solid var(--color-border-hover);
+  border-radius: var(--radius-md);
+  padding: 9px 18px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  transition: background 0.15s;
+}
+
+.btn-cancel:hover {
+  background: var(--color-bg);
+}
+
+.btn-submit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--color-info);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 9px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  color: #ffffff;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn-submit:hover {
+  opacity: 0.88;
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+.btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Char counter ---- */
+#char-count {
+  color: var(--color-text-muted);
+}
